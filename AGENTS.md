@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## BoltiParchi
+- Agreement state lives in src/lib/parchi/store.ts (browser storage, cross-tab sync) behind `useParchi()` + `actions`; swap for a database there without touching screens.
+- Speech-to-text and text-to-speech go only through src/lib/parchi/speech.ts (Web Speech API with simulated demo fallback) so a hosted provider can replace it.
+- Work/price extraction and voice approve/reject parsing live in src/lib/parchi/parse.ts, covered by src/test/parchi.test.ts.
+- UI strings for en / hi / hinglish live in src/lib/parchi/i18n.ts; screens never hard-code translated copy outside it.

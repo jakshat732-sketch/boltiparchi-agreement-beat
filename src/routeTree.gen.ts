@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CustomerIndexRouteImport } from './routes/customer.index'
+import { Route as CustomerJobIdRouteImport } from './routes/customer.$jobId'
+import { Route as ReceiptJobIdRouteImport } from './routes/receipt.$jobId'
+import { Route as WorkerIndexRouteImport } from './routes/worker.index'
+import { Route as WorkerJobIdRouteImport } from './routes/worker.$jobId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CustomerIndexRoute = CustomerIndexRouteImport.update({
+  id: '/customer/',
+  path: '/customer/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerJobIdRoute = CustomerJobIdRouteImport.update({
+  id: '/customer/$jobId',
+  path: '/customer/$jobId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceiptJobIdRoute = ReceiptJobIdRouteImport.update({
+  id: '/receipt/$jobId',
+  path: '/receipt/$jobId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerIndexRoute = WorkerIndexRouteImport.update({
+  id: '/worker/',
+  path: '/worker/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerJobIdRoute = WorkerJobIdRouteImport.update({
+  id: '/worker/$jobId',
+  path: '/worker/$jobId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/customer/$jobId': typeof CustomerJobIdRoute
+  '/receipt/$jobId': typeof ReceiptJobIdRoute
+  '/worker/$jobId': typeof WorkerJobIdRoute
+  '/customer/': typeof CustomerIndexRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/customer/$jobId': typeof CustomerJobIdRoute
+  '/receipt/$jobId': typeof ReceiptJobIdRoute
+  '/worker/$jobId': typeof WorkerJobIdRoute
+  '/customer': typeof CustomerIndexRoute
+  '/worker': typeof WorkerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/customer/$jobId': typeof CustomerJobIdRoute
+  '/receipt/$jobId': typeof ReceiptJobIdRoute
+  '/worker/$jobId': typeof WorkerJobIdRoute
+  '/customer/': typeof CustomerIndexRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/customer/$jobId'
+    | '/receipt/$jobId'
+    | '/worker/$jobId'
+    | '/customer/'
+    | '/worker/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/customer/$jobId'
+    | '/receipt/$jobId'
+    | '/worker/$jobId'
+    | '/customer'
+    | '/worker'
+  id:
+    | '__root__'
+    | '/'
+    | '/customer/$jobId'
+    | '/receipt/$jobId'
+    | '/worker/$jobId'
+    | '/customer/'
+    | '/worker/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CustomerJobIdRoute: typeof CustomerJobIdRoute
+  ReceiptJobIdRoute: typeof ReceiptJobIdRoute
+  WorkerJobIdRoute: typeof WorkerJobIdRoute
+  CustomerIndexRoute: typeof CustomerIndexRoute
+  WorkerIndexRoute: typeof WorkerIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/customer/': {
+      id: '/customer/'
+      path: '/customer'
+      fullPath: '/customer/'
+      preLoaderRoute: typeof CustomerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/$jobId': {
+      id: '/customer/$jobId'
+      path: '/customer/$jobId'
+      fullPath: '/customer/$jobId'
+      preLoaderRoute: typeof CustomerJobIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receipt/$jobId': {
+      id: '/receipt/$jobId'
+      path: '/receipt/$jobId'
+      fullPath: '/receipt/$jobId'
+      preLoaderRoute: typeof ReceiptJobIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/': {
+      id: '/worker/'
+      path: '/worker'
+      fullPath: '/worker/'
+      preLoaderRoute: typeof WorkerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/$jobId': {
+      id: '/worker/$jobId'
+      path: '/worker/$jobId'
+      fullPath: '/worker/$jobId'
+      preLoaderRoute: typeof WorkerJobIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CustomerJobIdRoute: CustomerJobIdRoute,
+  ReceiptJobIdRoute: ReceiptJobIdRoute,
+  WorkerJobIdRoute: WorkerJobIdRoute,
+  CustomerIndexRoute: CustomerIndexRoute,
+  WorkerIndexRoute: WorkerIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
