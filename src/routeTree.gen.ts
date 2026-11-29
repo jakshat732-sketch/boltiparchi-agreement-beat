@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiSarvamSttRouteImport } from './routes/api/sarvam-stt'
+import { Route as ApiSarvamTtsRouteImport } from './routes/api/sarvam-tts'
 import { Route as CustomerIndexRouteImport } from './routes/customer.index'
 import { Route as CustomerJobIdRouteImport } from './routes/customer.$jobId'
 import { Route as ReceiptJobIdRouteImport } from './routes/receipt.$jobId'
@@ -19,6 +21,16 @@ import { Route as WorkerJobIdRouteImport } from './routes/worker.$jobId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSarvamSttRoute = ApiSarvamSttRouteImport.update({
+  id: '/api/sarvam-stt',
+  path: '/api/sarvam-stt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSarvamTtsRoute = ApiSarvamTtsRouteImport.update({
+  id: '/api/sarvam-tts',
+  path: '/api/sarvam-tts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CustomerIndexRoute = CustomerIndexRouteImport.update({
@@ -49,6 +61,8 @@ const WorkerJobIdRoute = WorkerJobIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/sarvam-stt': typeof ApiSarvamSttRoute
+  '/api/sarvam-tts': typeof ApiSarvamTtsRoute
   '/customer/$jobId': typeof CustomerJobIdRoute
   '/receipt/$jobId': typeof ReceiptJobIdRoute
   '/worker/$jobId': typeof WorkerJobIdRoute
@@ -57,6 +71,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/sarvam-stt': typeof ApiSarvamSttRoute
+  '/api/sarvam-tts': typeof ApiSarvamTtsRoute
   '/customer/$jobId': typeof CustomerJobIdRoute
   '/receipt/$jobId': typeof ReceiptJobIdRoute
   '/worker/$jobId': typeof WorkerJobIdRoute
@@ -66,6 +82,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/sarvam-stt': typeof ApiSarvamSttRoute
+  '/api/sarvam-tts': typeof ApiSarvamTtsRoute
   '/customer/$jobId': typeof CustomerJobIdRoute
   '/receipt/$jobId': typeof ReceiptJobIdRoute
   '/worker/$jobId': typeof WorkerJobIdRoute
@@ -76,6 +94,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/api/sarvam-stt'
+    | '/api/sarvam-tts'
     | '/customer/$jobId'
     | '/receipt/$jobId'
     | '/worker/$jobId'
@@ -84,6 +104,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/api/sarvam-stt'
+    | '/api/sarvam-tts'
     | '/customer/$jobId'
     | '/receipt/$jobId'
     | '/worker/$jobId'
@@ -92,6 +114,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/api/sarvam-stt'
+    | '/api/sarvam-tts'
     | '/customer/$jobId'
     | '/receipt/$jobId'
     | '/worker/$jobId'
@@ -101,6 +125,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiSarvamSttRoute: typeof ApiSarvamSttRoute
+  ApiSarvamTtsRoute: typeof ApiSarvamTtsRoute
   CustomerJobIdRoute: typeof CustomerJobIdRoute
   ReceiptJobIdRoute: typeof ReceiptJobIdRoute
   WorkerJobIdRoute: typeof WorkerJobIdRoute
@@ -115,6 +141,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sarvam-stt': {
+      id: '/api/sarvam-stt'
+      path: '/api/sarvam-stt'
+      fullPath: '/api/sarvam-stt'
+      preLoaderRoute: typeof ApiSarvamSttRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sarvam-tts': {
+      id: '/api/sarvam-tts'
+      path: '/api/sarvam-tts'
+      fullPath: '/api/sarvam-tts'
+      preLoaderRoute: typeof ApiSarvamTtsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/customer/': {
@@ -157,6 +197,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiSarvamSttRoute: ApiSarvamSttRoute,
+  ApiSarvamTtsRoute: ApiSarvamTtsRoute,
   CustomerJobIdRoute: CustomerJobIdRoute,
   ReceiptJobIdRoute: ReceiptJobIdRoute,
   WorkerJobIdRoute: WorkerJobIdRoute,

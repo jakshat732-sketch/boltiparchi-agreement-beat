@@ -51,13 +51,28 @@ export function extractDescription(text: string): string {
     .replace(/\b(karna|karni|karne|karwana)\s+(hai|hoga|padega|hain)\b/gi, "")
     .replace(/\b(bhi|aur|also)\s*$/i, "")
     .replace(/(करना|करनी)\s+(है|होगा|पड़ेगा)/g, "")
+    .trim()
+    .replace(/\s+(ke liye|ke|ka|ki|के लिए|के|का|की)$/i, "")
     .trim();
   if (!d) return text.trim();
   return d.charAt(0).toUpperCase() + d.slice(1);
 }
 
+const MATERIAL = "(?:material|materials|samaan|saman|saamaan|सामान|parts)";
+const MAT_AFTER = new RegExp(`${MATERIAL}\\s*(?:ka|ke|ki|का|के|की|charge|cost)?\\s*(?:₹|rs\\.?)?\\s*(\\d+)\\s*(?:rupees?|rupaye|rupay|रुपये|रुपए)?`, "i");
+const MAT_BEFORE = new RegExp(`(?:₹|rs\\.?)?\\s*(\\d+)\\s*(?:rupees?|rupaye|rupay|रुपये|रुपए)?\\s*(?:ka|ke|ki|का|के|की)?\\s*${MATERIAL}`, "i");
+
+/** Material charge only when the speaker explicitly says material/samaan next to an amount. Never guessed. */
+export function extractMaterial(text: string): { amount: number | null; rest: string } {
+  const t = normalizeDigits(text).replace(/,(?=\d{3})/g, "");
+  const m = t.match(MAT_AFTER) ?? t.match(MAT_BEFORE);
+  if (!m || m.index === undefined) return { amount: null, rest: text };
+  return { amount: Number(m[1]), rest: (t.slice(0, m.index) + " " + t.slice(m.index + m[0].length)).trim() };
+}
+
 export function extractAgreement(text: string) {
-  return { description: extractDescription(text), amount: extractAmount(text) };
+  const mat = extractMaterial(text);
+  return { description: extractDescription(mat.rest), amount: extractAmount(mat.rest), material: mat.amount, currency: "INR" as const };
 }
 
 export type Decision = "approve" | "reject";

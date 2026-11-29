@@ -95,3 +95,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Real voice (Sarvam AI)
+
+Set `SARVAM_API_KEY` in your shell or a `.env` file before `docker compose up --build` to use Sarvam speech-to-text (Saaras v4) and text-to-speech (Bulbul v4 Flash). The key is read only by the server. Without it, the app keeps working in Demo Mode with browser voice, sample phrases or typed text.

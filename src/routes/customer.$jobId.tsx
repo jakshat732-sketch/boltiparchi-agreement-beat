@@ -54,6 +54,7 @@ function CustomerJob() {
           <div className="mt-6 border-t border-border pt-5">
             <p className="mb-3 text-sm text-muted-foreground">{t.sayHaan}</p>
             <MicButton size="md" status={voice.status} onStart={() => voice.start(lang === "en" ? "Yes, approved" : "Haan theek hai")} onStop={voice.stop} label={t.sayHaan} />
+            {voice.error && voice.status === "idle" && <p role="alert" className="mt-2 text-sm font-semibold text-destructive">{t.voiceErr[voice.error]}</p>}
             {voice.live && voice.status !== "idle" && <p className="mt-2 text-lg">“{voice.live}”</p>}
             {heard && voice.status === "idle" && <p className="mt-2 text-sm font-semibold text-destructive">“{heard}” — {t.sayHaan}</p>}
           </div>

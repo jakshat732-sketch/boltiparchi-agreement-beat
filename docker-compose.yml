@@ -10,4 +10,5 @@ services:
     environment:
       HOST: 0.0.0.0
       PORT: 3000
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
     restart: unless-stopped

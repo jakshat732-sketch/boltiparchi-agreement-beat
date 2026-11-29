@@ -31,7 +31,8 @@ use the editor.
 
 ## BoltiParchi
 - Agreement state lives in src/lib/parchi/store.ts (browser storage, cross-tab sync) behind `useParchi()` + `actions`; swap for a database there without touching screens.
-- Speech-to-text and text-to-speech go only through src/lib/parchi/speech.ts (Web Speech API with simulated demo fallback) so a hosted provider can replace it.
+- Speech goes only through src/lib/parchi/speech.ts: Sarvam (Saaras v4 STT, Bulbul v4 Flash TTS) via server routes src/routes/api/sarvam-stt.ts and sarvam-tts.ts so SARVAM_API_KEY never reaches the browser; falls back to Web Speech, then a labelled sample phrase, so Demo Mode works without a key.
+- Material charges are extracted only when explicitly said next to an amount; prices are never guessed and nothing is saved before the worker confirms.
 - Work/price extraction and voice approve/reject parsing live in src/lib/parchi/parse.ts, covered by src/test/parchi.test.ts.
 - UI strings for en / hi / hinglish live in src/lib/parchi/i18n.ts; screens never hard-code translated copy outside it.
 - Docker: build with `NITRO_PRESET=node-server bun run build` and run `.output/server/index.mjs` on port 3000; the default build targets Cloudflare and won't run under Node.

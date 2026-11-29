@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { getRecognizer } from "@/lib/parchi/speech";
+import { canRecord, getRecognizer } from "@/lib/parchi/speech";
 import { DEMO_MODE } from "@/lib/parchi/config";
 import { actions } from "@/lib/parchi/store";
 import { useT } from "@/lib/parchi/i18n";
@@ -58,7 +58,7 @@ export function StatusPill({ status }: { status: "pending" | "approved" | "rejec
 function DemoBanner() {
   const { t } = useT();
   const [noVoice, setNoVoice] = useState(false);
-  useEffect(() => { setNoVoice(!getRecognizer()); }, []);
+  useEffect(() => { setNoVoice(!canRecord() && !getRecognizer()); }, []);
   return (
     <div role="status" className="border-b border-border bg-accent/40 px-4 py-2 text-center text-xs text-accent-foreground">
       {t.demoBanner}{noVoice && <> {t.voiceFallback}</>}
