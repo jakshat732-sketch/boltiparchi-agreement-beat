@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules
+dist
+.output
+.git
+.lovable
+.vinxi
+.tanstack
+coverage
+*.log

@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { getRecognizer } from "@/lib/parchi/speech";
+import { DEMO_MODE } from "@/lib/parchi/config";
 import { actions } from "@/lib/parchi/store";
 import { useT } from "@/lib/parchi/i18n";
 import type { Lang } from "@/lib/parchi/types";
@@ -41,6 +43,7 @@ export function Shell({ mode, children }: { mode?: "worker" | "customer"; childr
           </div>
         </div>
       </header>
+      {DEMO_MODE && <DemoBanner />}
       <main className="mx-auto max-w-2xl px-4 pb-16 pt-5">{children}</main>
     </div>
   );
@@ -50,4 +53,15 @@ export function StatusPill({ status }: { status: "pending" | "approved" | "rejec
   const { t } = useT();
   const cls = status === "approved" ? "bg-success/15 text-success" : status === "rejected" ? "bg-destructive/12 text-destructive" : "bg-accent text-accent-foreground";
   return <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${cls}`}>{t[status]}</span>;
+}
+
+function DemoBanner() {
+  const { t } = useT();
+  const [noVoice, setNoVoice] = useState(false);
+  useEffect(() => { setNoVoice(!getRecognizer()); }, []);
+  return (
+    <div role="status" className="border-b border-border bg-accent/40 px-4 py-2 text-center text-xs text-accent-foreground">
+      {t.demoBanner}{noVoice && <> {t.voiceFallback}</>}
+    </div>
+  );
 }

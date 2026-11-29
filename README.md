@@ -46,6 +46,35 @@ Initially use realistic fictional demo data. Keep the code structured so real sp
 
 Do not create a generic chatbot. Build the complete agreement workflow with working buttons and state transitions.
 
+## Run with Docker (hackathon setup)
+
+Requirements: Docker with Docker Compose v2. No `.env` file or API keys are needed.
+
+```sh
+docker compose up --build
+```
+
+Open **http://localhost:3000**.
+
+Stop and remove the container:
+
+```sh
+docker compose down
+```
+
+How it works:
+
+- The image installs dependencies with **bun** from `bun.lock` (`bun install --frozen-lockfile`), builds the real app with `NITRO_PRESET=node-server bun run build`, and runs `node .output/server/index.mjs` on Node 22.
+- The server listens on `0.0.0.0:3000` (`HOST` / `PORT`), published as port 3000.
+- **Demo Mode is on by default** (`VITE_DEMO_MODE=true`). A banner says so. Jobs are saved in the browser, two demo jobs are preloaded (codes `482913` and `730561`), and when the browser has no speech recognition the mic fills in a sample phrase and the banner explains it.
+- `.env.example` lists the only optional setting. To change it, copy it to `.env` and rebuild; Compose reads it automatically.
+
+Quick check without a browser:
+
+```sh
+curl -s http://localhost:3000/ | grep -o "<title>[^<]*"
+```
+
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable

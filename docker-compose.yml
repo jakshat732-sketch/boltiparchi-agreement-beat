@@ -1,0 +1,13 @@
+services:
+  boltiparchi:
+    build:
+      context: .
+      args:
+        VITE_DEMO_MODE: ${VITE_DEMO_MODE:-true}
+    container_name: boltiparchi
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+    restart: unless-stopped

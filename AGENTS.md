@@ -34,3 +34,5 @@ use the editor.
 - Speech-to-text and text-to-speech go only through src/lib/parchi/speech.ts (Web Speech API with simulated demo fallback) so a hosted provider can replace it.
 - Work/price extraction and voice approve/reject parsing live in src/lib/parchi/parse.ts, covered by src/test/parchi.test.ts.
 - UI strings for en / hi / hinglish live in src/lib/parchi/i18n.ts; screens never hard-code translated copy outside it.
+- Docker: build with `NITRO_PRESET=node-server bun run build` and run `.output/server/index.mjs` on port 3000; the default build targets Cloudflare and won't run under Node.
+- Demo Mode flag is `VITE_DEMO_MODE` read in src/lib/parchi/config.ts (default on) so the app starts with no .env or keys.
